@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-container": "#00217a", "tertiary-fixed": "#ffdbca", "on-tertiary-fixed-variant": "#763300", "on-primary-fixed": "#001c37", "on-primary-container": "#768dad", "inverse-surface": "#233144", "on-tertiary": "#ffffff", "outline": "#74777e", "error": "#ba1a1a", "on-primary": "#ffffff", "primary-container": "#0a2540", "surface": "#f8f9ff", "on-secondary-fixed-variant": "#173bab", "secondary-container": "#708cfd", "surface-container": "#e6eeff", "on-tertiary-fixed": "#331200", "outline-variant": "#c4c6ce", "secondary-fixed": "#dde1ff", "on-background": "#0d1c2f", "surface-bright": "#f8f9ff", "surface-dim": "#ccdbf4", "on-primary-fixed-variant": "#314865", "on-surface-variant": "#43474d", "primary": "#000f22", "on-secondary": "#ffffff", "tertiary-fixed-dim": "#ffb68e", "background": "#f8f9ff", "surface-tint": "#49607e", "surface-container-high": "#dde9ff", "tertiary-container": "#401800", "on-tertiary-container": "#d86e28", "on-error": "#ffffff", "inverse-on-surface": "#ebf1ff", "surface-container-highest": "#d5e3fd", "surface-container-lowest": "#ffffff", "on-error-container": "#93000a", "tertiary": "#1e0800", "on-secondary-fixed": "#001453", "error-container": "#ffdad6", "primary-fixed": "#d2e4ff", "secondary-fixed-dim": "#b8c4ff", "primary-fixed-dim": "#b0c8eb", "surface-variant": "#d5e3fd", "secondary": "#3755c3", "inverse-primary": "#b0c8eb", "surface-container-low": "#eff4ff", "on-surface": "#0d1c2f" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-xs": "0.25rem", "margin-sm": "1rem", "gutter-sm": "1rem", "space-xl": "2.5rem", "margin": "2rem", "space-sm": "0.5rem", "gutter": "1.5rem", "space-lg": "1.5rem", "space-md": "1rem" }, "fontFamily": { "headline-lg-mobile": ["\"Source Serif 4\""], "body-md": ["Inter"], "display-hero": ["\"Source Serif 4\""], "title-md": ["Inter"], "display-hero-mobile": ["\"Source Serif 4\""], "label-lg": ["Inter"], "headline-md": ["\"Source Serif 4\""], "body-lg": ["Inter"], "label-md": ["Inter"], "label-badge": ["Inter"], "headline-sm": ["\"Source Serif 4\""], "body-sm": ["Inter"], "headline-lg": ["\"Source Serif 4\"" ] }, "fontSize": { "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-md": ["15px", {"lineHeight": "24px", "fontWeight": "400"}], "display-hero": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600"}], "title-md": ["18px", {"lineHeight": "26px", "fontWeight": "600"}], "display-hero-mobile": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}], "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}], "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}], "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600"}], "label-badge": ["11px", {"lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700"}], "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}], "body-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}], "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600"}] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(10,37,64,0.04)]"><div class="h-16 px-gutter-sm flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="flex flex-col"><div class="flex items-center gap-1"><span class="w-1.5 h-3.5 bg-secondary rounded-sm"></span><span class="font-headline-sm text-headline-sm text-primary tracking-tight">État Civil</span></div><span class="font-label-badge text-label-badge uppercase tracking-wider text-on-surface-variant">Portail Citoyen • Nouvelle Demande</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications officielles" class="relative w-11 h-11 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="w-11 h-11 flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1VMxjXHSvHIl9yf_a0ZIXD_aM-t4n8GQNxhrtH-J9C526C0nuTJeajio7KY48bcks7JixJnpEZQcKKTjxTvXDeoYi6IUYX8o4OwkjZJmkjaItUyJsBIM2shheTwKt1AUhsyFCY6LurZm7XhOjSfDEU4UU9eYJarAsvRpI6fDd_QRhiaub2rCtsQRDLxhtdP6-DTAfHuY5yANnVX7b4ulFqVoyN1lE3Ok7prY49Kgc1HGvunMZuFnLkZ"/></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 px-gutter-sm bg-surface flex-1"><div class="flex flex-col w-full pb-8">
+<!-- Progression Stepper Bar -->
+<section class="bg-surface-container-lowest shadow-sm rounded-xl p-space-md mb-space-md">
+<div class="flex items-center justify-between mb-space-xs">
+<span class="font-label-badge text-label-badge text-secondary uppercase tracking-wider">Étape 2 sur 4</span>
+<span class="font-label-md text-label-md text-on-surface-variant font-medium">Titulaire &amp; Justificatifs</span>
+</div>
+<!-- Step Track -->
+<div class="grid grid-cols-4 gap-1.5 h-1.5 w-full rounded-full overflow-hidden bg-surface-container mb-space-sm">
+<div class="bg-secondary rounded-full h-full"></div>
+<div class="bg-secondary rounded-full h-full"></div>
+<div class="bg-surface-container-highest rounded-full h-full"></div>
+<div class="bg-surface-container-highest rounded-full h-full"></div>
+</div>
+<!-- Stepper Icons & Labels -->
+<div class="grid grid-cols-4 text-center gap-1">
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-badge text-[10px] text-secondary font-semibold mt-0.5 truncate w-full">Nature</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-[16px] text-secondary" style="font-variation-settings: 'FILL' 1;">radio_button_checked</span>
+<span class="font-label-badge text-[10px] text-on-surface font-semibold mt-0.5 truncate w-full">Titulaire</span>
+</div>
+<div class="flex flex-col items-center opacity-45">
+<span class="material-symbols-outlined text-[16px] text-outline">attachment</span>
+<span class="font-label-badge text-[10px] text-on-surface-variant mt-0.5 truncate w-full">Pièces</span>
+</div>
+<div class="flex flex-col items-center opacity-45">
+<span class="material-symbols-outlined text-[16px] text-outline">verified</span>
+<span class="font-label-badge text-[10px] text-on-surface-variant mt-0.5 truncate w-full">Synthèse</span>
+</div>
+</div>
+</section>
+<!-- Act Type Notice Banner -->
+<section class="bg-primary-container text-on-primary rounded-xl p-space-md mb-space-md shadow-sm relative overflow-hidden">
+<div class="flex items-start gap-space-sm">
+<div class="w-9 h-9 rounded-lg bg-surface-container-lowest/15 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-fixed text-[20px]">badge</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-badge text-[10px] uppercase tracking-wider text-secondary-fixed">Acte sélectionné</span>
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed"></span>
+<span class="font-label-badge text-[10px] text-secondary-fixed/80">Ref. AC-2024-FR</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-primary mt-0.5">Acte de Naissance</p>
+<p class="font-body-sm text-body-sm text-primary-fixed-dim mt-0.5">Délivré sous le sceau officiel du Ministère de la Justice</p>
+</div>
+</div>
+</section>
+<form class="flex flex-col gap-space-md" id="civilRequestForm" onsubmit="event.preventDefault();">
+<!-- 1. Document Format Variant Pills -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-xs">
+<label class="font-label-lg text-label-lg text-on-surface">Format du document sollicité</label>
+<span class="font-label-badge text-error text-label-badge font-bold">* (requis)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+        Sélectionnez la nature de la transcription certifiée conforme :
+      </p>
+<div aria-label="Format du document" class="grid grid-cols-1 gap-2" role="radiogroup">
+<!-- Option 1: Selected -->
+<button class="doc-pill-btn flex items-center justify-between p-3 rounded-lg bg-primary-container text-on-primary text-left transition-all shadow-sm" data-selected="true" type="button">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[20px] text-secondary-fixed" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<div class="min-w-0">
+<span class="font-label-lg text-label-lg text-on-primary block truncate">Copie intégrale</span>
+<span class="font-body-sm text-[12px] leading-4 text-primary-fixed-dim block">Reproduit l'intégralité des mentions et filiations</span>
+</div>
+</div>
+<span class="font-label-badge text-[10px] bg-secondary text-on-secondary px-2 py-0.5 rounded-full font-bold uppercase tracking-wider shrink-0 ml-2">Recommandé</span>
+</button>
+<!-- Option 2 -->
+<button class="doc-pill-btn flex items-center justify-between p-3 rounded-lg bg-surface-container-low text-on-surface text-left transition-all" data-selected="false" type="button">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[20px] text-outline">radio_button_unchecked</span>
+<div class="min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface block truncate">Extrait avec filiation</span>
+<span class="font-body-sm text-[12px] leading-4 text-on-surface-variant block">Indique l'identité et les liens parentaux déclarés</span>
+</div>
+</div>
+</button>
+<!-- Option 3 -->
+<button class="doc-pill-btn flex items-center justify-between p-3 rounded-lg bg-surface-container-low text-on-surface text-left transition-all" data-selected="false" type="button">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[20px] text-outline">radio_button_unchecked</span>
+<div class="min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface block truncate">Extrait sans filiation</span>
+<span class="font-body-sm text-[12px] leading-4 text-on-surface-variant block">Synthèse individuelle sans mention parentale</span>
+</div>
+</div>
+</button>
+</div>
+</section>
+<!-- 2. Titulaire de l'Acte -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center gap-2 mb-space-sm">
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">person</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Personne concernée</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Identité figurant sur le registre d'état civil</p>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Nom de naissance -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<label class="font-label-lg text-label-lg text-on-surface" for="nomNaissance">Nom de naissance</label>
+<span class="font-label-badge text-error text-label-badge font-bold">* (requis)</span>
+</div>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none focus:shadow-[0_0_0_2px_#3755c3] transition-all" id="nomNaissance" placeholder="Ex : DUPONT" required="" type="text" value="DELACOUR"/>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-1">Nom légal porté à la naissance (nom de jeune fille le cas échéant)</p>
+</div>
+<!-- Prénoms -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<label class="font-label-lg text-label-lg text-on-surface" for="prenoms">Prénoms</label>
+<span class="font-label-badge text-error text-label-badge font-bold">* (requis)</span>
+</div>
+<input class="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none focus:shadow-[0_0_0_2px_#3755c3] transition-all" id="prenoms" placeholder="Ex : Jean, Pierre" required="" type="text" value="Sarah, Jeanne, Éléonore"/>
+<p class="font-body-sm text-[12px] text-on-surface-variant mt-1">Séparez les prénoms par des virgules dans l'ordre de l'acte</p>
+</div>
+<!-- Date de naissance -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<label class="font-label-lg text-label-lg text-on-surface" for="dateNaissance">Date de naissance</label>
+<span class="font-label-badge text-error text-label-badge font-bold">* (requis)</span>
+</div>
+<div class="relative">
+<input class="w-full h-11 px-3.5 pr-10 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:bg-surface-container-lowest focus:outline-none focus:shadow-[0_0_0_2px_#3755c3] transition-all" id="dateNaissance" required="" type="date" value="1994-06-18"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none text-[20px]">calendar_today</span>
+</div>
+</div>
+<!-- Commune de naissance -->
+<div class="relative">
+<div class="flex justify-between items-center mb-1">
+<label class="font-label-lg text-label-lg text-on-surface" for="communeNaissance">Commune de naissance</label>
+<span class="font-label-badge text-error text-label-badge font-bold">* (requis)</span>
+</div>
+<div class="relative">
+<input autocomplete="off" class="w-full h-11 pl-10 pr-4 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:bg-surface-container-lowest focus:outline-none focus:shadow-[0_0_0_2px_#3755c3] transition-all" id="communeNaissance" placeholder="Commencez à saisir la ville ou le code postal..." type="text" value="Lyon 4e Arrondissement (69004)"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-secondary text-[20px]">location_on</span>
+</div>
+<div class="mt-1 flex items-center gap-1 text-on-surface-variant font-body-sm text-[12px]">
+<span class="material-symbols-outlined text-[14px] text-secondary">verified</span>
+<span>Commune reliée au système automatisé COMEDEC</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Filiation -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">family_restroom</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Filiation déclarée</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Requis pour l'obtention d'une copie intégrale</p>
+</div>
+</div>
+<span class="font-label-badge text-error text-label-badge font-bold">* (requis)</span>
+</div>
+<!-- Père -->
+<div class="bg-surface-container-low rounded-lg p-3 mb-space-sm">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider block mb-2 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">man</span>
+          Parent 1 (Père)
+        </span>
+<div class="grid grid-cols-1 gap-2.5">
+<div>
+<label class="font-label-md text-[12px] text-on-surface-variant block mb-1" for="nomPere">Nom de famille</label>
+<input class="w-full h-10 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:shadow-[0_0_0_2px_#3755c3]" id="nomPere" type="text" value="DELACOUR"/>
+</div>
+<div>
+<label class="font-label-md text-[12px] text-on-surface-variant block mb-1" for="prenomsPere">Prénoms</label>
+<input class="w-full h-10 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:shadow-[0_0_0_2px_#3755c3]" id="prenomsPere" type="text" value="Marc, Antoine"/>
+</div>
+</div>
+</div>
+<!-- Mère -->
+<div class="bg-surface-container-low rounded-lg p-3">
+<span class="font-label-md text-label-md text-secondary uppercase tracking-wider block mb-2 flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px]">woman</span>
+          Parent 2 (Mère)
+        </span>
+<div class="grid grid-cols-1 gap-2.5">
+<div>
+<label class="font-label-md text-[12px] text-on-surface-variant block mb-1" for="nomMere">Nom de jeune fille</label>
+<input class="w-full h-10 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:shadow-[0_0_0_2px_#3755c3]" id="nomMere" type="text" value="VIGNON"/>
+</div>
+<div>
+<label class="font-label-md text-[12px] text-on-surface-variant block mb-1" for="prenomsMere">Prénoms</label>
+<input class="w-full h-10 px-3 rounded-lg bg-surface-container-lowest text-on-surface font-body-md text-body-md focus:outline-none focus:shadow-[0_0_0_2px_#3755c3]" id="prenomsMere" type="text" value="Claire, Hélène"/>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Motif de la démarche -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">assignment_turned_in</span>
+</div>
+<label class="font-headline-sm text-headline-sm text-on-surface" for="motifSelect">Motif de la démarche</label>
+</div>
+<span class="font-label-badge text-error text-label-badge font-bold">* (requis)</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-sm">
+        Cette information permet d'adapter la délivrance aux exigences de l'organisme destinataire.
+      </p>
+<!-- Quick Motif Chips -->
+<div class="grid grid-cols-2 gap-2 mb-space-sm">
+<button class="motif-chip flex items-center gap-2 p-2.5 rounded-lg bg-primary text-on-primary text-left text-label-md font-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">credit_card</span>
+<span class="truncate">Passeport / CNI</span>
+</button>
+<button class="motif-chip flex items-center gap-2 p-2.5 rounded-lg bg-surface-container text-on-surface text-left text-label-md font-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">favorite</span>
+<span class="truncate">Mariage / PACS</span>
+</button>
+<button class="motif-chip flex items-center gap-2 p-2.5 rounded-lg bg-surface-container text-on-surface text-left text-label-md font-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">account_balance</span>
+<span class="truncate">Succession / Notaire</span>
+</button>
+<button class="motif-chip flex items-center gap-2 p-2.5 rounded-lg bg-surface-container text-on-surface text-left text-label-md font-label-md transition-all" type="button">
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant">more_horiz</span>
+<span class="truncate">Autre démarche</span>
+</button>
+</div>
+<div class="relative">
+<select class="w-full h-11 px-3.5 pr-10 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md appearance-none focus:bg-surface-container-lowest focus:outline-none focus:shadow-[0_0_0_2px_#3755c3] transition-all" id="motifSelect">
+<option selected="" value="cni_passeport">Renouvellement ou première demande de Passeport / CNI</option>
+<option value="mariage">Dossier de Mariage civil ou PACS</option>
+<option value="succession">Règlement de succession notariale</option>
+<option value="nationalite">Procédure de certificat de nationalité française</option>
+<option value="autre">Autre formalité légale ou judiciaire</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+</section>
+<!-- 5. Téléversement sécurisé de pièces justificatives -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center gap-2 mb-1">
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Pièces justificatives</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Transmission chiffrée selon le Référentiel Général de Sécurité (RGS)</p>
+</div>
+</div>
+<div class="flex flex-col gap-space-md mt-space-sm">
+<!-- Item 1: Uploaded successfully -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-lg text-label-lg text-on-surface">1. Pièce d'identité du demandeur</span>
+<span class="font-label-badge text-label-badge bg-[#ecfdf5] text-[#065f46] px-2 py-0.5 rounded-full flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+              Conforme
+            </span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mb-2">Carte Nationale d'Identité ou Passeport en cours de validité (recto-verso)</p>
+<div class="p-3 rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-8 h-8 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed shrink-0">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-semibold truncate">cni_sarah_rectoverso.pdf</p>
+<div class="flex items-center gap-2 text-on-surface-variant font-body-sm text-[11px]">
+<span>1.8 Mo</span>
+<span>•</span>
+<span class="text-[#065f46] font-medium flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">security</span>
+                    Empreinte SHA-256 certifiée
+                  </span>
+</div>
+</div>
+</div>
+<button aria-label="Supprimer ou remplacer" class="w-8 h-8 rounded-lg text-error hover:bg-error-container/40 flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+<!-- Item 2: Needs upload -->
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-lg text-label-lg text-on-surface">2. Justificatif de lien de filiation</span>
+<span class="font-label-badge text-label-badge bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full font-medium">Recommandé</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface-variant mb-2">Livret de famille complet ou acte notarié de notoriété</p>
+<div class="p-4 rounded-lg bg-surface-container-low flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container transition-colors">
+<div class="w-10 h-10 rounded-full bg-surface-container-lowest flex items-center justify-center text-secondary shadow-sm mb-2">
+<span class="material-symbols-outlined text-[22px]">cloud_upload</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface font-semibold">Téléverser un document</span>
+<span class="font-body-sm text-[12px] text-on-surface-variant mt-0.5">PDF, PNG ou JPEG (max. 10 Mo)</span>
+<button class="mt-2.5 px-3 py-1.5 rounded-lg bg-surface-container-lowest text-secondary font-label-md text-label-md shadow-sm hover:bg-secondary-fixed transition-colors flex items-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[16px]">add_photo_alternate</span>
+              Parcourir mes fichiers
+            </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Mode de délivrance -->
+<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm">
+<div class="flex items-center gap-2 mb-space-sm">
+<div class="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Modalités de transmission</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Choix du vecteur officiel de remise</p>
+</div>
+</div>
+<div class="flex flex-col gap-2.5">
+<!-- Option Digital Certifié (Selected) -->
+<label class="delivery-option flex items-start gap-3 p-3.5 rounded-lg bg-primary-container text-on-primary cursor-pointer transition-all shadow-sm">
+<input checked="" class="mt-1 w-4 h-4 accent-secondary-fixed text-primary cursor-pointer" name="deliveryMethod" type="radio" value="digital"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-label-lg text-label-lg text-on-primary font-bold">Format numérique sécurisé</span>
+<span class="font-label-badge text-[10px] bg-secondary text-on-secondary px-2 py-0.2 rounded-full font-bold">Immédiat</span>
+<span class="font-label-badge text-[10px] bg-[#ecfdf5] text-[#065f46] px-1.5 py-0.2 rounded-full font-bold">Écologique</span>
+</div>
+<p class="font-body-sm text-[12px] leading-4 text-primary-fixed-dim mt-1">
+              Fichier PDF signé cryptographiquement par l'Officier d'État Civil. Sceau 2D-Doc / QR Code d'authentification inclus.
+            </p>
+</div>
+</label>
+<!-- Option Postal -->
+<label class="delivery-option flex items-start gap-3 p-3.5 rounded-lg bg-surface-container-low text-on-surface cursor-pointer transition-all">
+<input class="mt-1 w-4 h-4 text-primary cursor-pointer" name="deliveryMethod" type="radio" value="postal"/>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Envoi postal à domicile</span>
+<span class="font-label-badge text-[10px] bg-surface-container-highest text-on-surface-variant px-1.5 py-0.2 rounded-full">+ 3 à 5 jours</span>
+</div>
+<p class="font-body-sm text-[12px] leading-4 text-on-surface-variant mt-1">
+              Courrier sécurisé acheminé par La Poste à l'adresse déclarée dans votre compte citoyen FranceConnect.
+            </p>
+</div>
+</label>
+</div>
+</section>
+<!-- 7. Avertissement Légal Pénal -->
+<section class="bg-[#fef3c7] text-[#78350f] rounded-xl p-space-md shadow-sm">
+<div class="flex items-start gap-2.5">
+<span class="material-symbols-outlined text-[22px] text-[#b45309] shrink-0 mt-0.5">gavel</span>
+<div class="flex-1 min-w-0">
+<p class="font-label-md text-label-md text-[#78350f] font-bold uppercase tracking-wide">
+            Déclaration sur l'honneur &amp; sanctions pénales
+          </p>
+<p class="font-body-sm text-[12px] leading-relaxed text-[#92400e] mt-1">
+            En vertu de l'<strong>article 441-7 du Code pénal</strong>, le fait d'établir une attestation faisant état de faits matériellement inexacts ou de falsifier une déclaration est puni d'<strong>un an d'emprisonnement et de 15 000 € d'amende</strong>.
+          </p>
+<label class="flex items-start gap-2.5 mt-3 pt-2 text-[#78350f] cursor-pointer">
+<input checked="" class="mt-0.5 w-4 h-4 rounded accent-primary text-primary" id="consentLegal" required="" type="checkbox"/>
+<span class="font-body-sm text-[12px] leading-snug font-medium">
+              Je certifie sur l'honneur l'exactitude des renseignements fournis et ma qualité d'ayant droit pour solliciter cet acte.
+            </span>
+</label>
+</div>
+</div>
+</section>
+<!-- 8. Actions Bottom Bar -->
+<div class="flex items-center gap-space-sm pt-space-xs">
+<!-- Back button -->
+<button class="flex-1 h-12 rounded-lg bg-surface-container-lowest text-primary font-label-lg text-label-lg shadow-sm hover:bg-surface-container transition-all flex items-center justify-center gap-1.5" type="button">
+<span class="material-symbols-outlined text-[20px]">arrow_back</span>
+        Précédent
+      </button>
+<!-- Submit primary button -->
+<button class="flex-[2] h-12 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg shadow-md hover:bg-secondary transition-all flex items-center justify-center gap-2 active:scale-[0.98]" id="submitStepBtn" type="button">
+<span>Valider et transmettre</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+<script>
+  // Simple Pill Selection Interaction
+  document.querySelectorAll('.doc-pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.doc-pill-btn').forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        b.classList.add('bg-surface-container-low', 'text-on-surface');
+        const icon = b.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.textContent = 'radio_button_unchecked';
+          icon.classList.remove('text-secondary-fixed');
+          icon.classList.add('text-outline');
+          icon.style.fontVariationSettings = "'FILL' 0";
+        }
+        const badge = b.querySelector('.font-label-badge');
+        if (badge) badge.remove();
+      });
+
+      btn.classList.remove('bg-surface-container-low', 'text-on-surface');
+      btn.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      if (icon) {
+        icon.textContent = 'check_circle';
+        icon.classList.remove('text-outline');
+        icon.classList.add('text-secondary-fixed');
+        icon.style.fontVariationSettings = "'FILL' 1";
+      }
+    });
+  });
+
+  // Quick Motif Chips Selection
+  const motifSelect = document.getElementById('motifSelect');
+  const motifMap = {
+    'Passeport / CNI': 'cni_passeport',
+    'Mariage / PACS': 'mariage',
+    'Succession / Notaire': 'succession',
+    'Autre démarche': 'autre'
+  };
+
+  document.querySelectorAll('.motif-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.motif-chip').forEach(c => {
+        c.classList.remove('bg-primary', 'text-on-primary');
+        c.classList.add('bg-surface-container', 'text-on-surface');
+        const ic = c.querySelector('.material-symbols-outlined');
+        if (ic) {
+          ic.classList.remove('text-secondary-fixed');
+          ic.classList.add('text-on-surface-variant');
+        }
+      });
+
+      chip.classList.remove('bg-surface-container', 'text-on-surface');
+      chip.classList.add('bg-primary', 'text-on-primary');
+      const activeIcon = chip.querySelector('.material-symbols-outlined');
+      if (activeIcon) {
+        activeIcon.classList.remove('text-on-surface-variant');
+        activeIcon.classList.add('text-secondary-fixed');
+      }
+
+      const text = chip.querySelector('span:not(.material-symbols-outlined)').textContent.trim();
+      if (motifSelect && motifMap[text]) {
+        motifSelect.value = motifMap[text];
+      }
+    });
+  });
+
+  // Delivery Option Visual Synchronization
+  document.querySelectorAll('input[name="deliveryMethod"]').forEach(radio => {
+    radio.addEventListener('change', () => {
+      document.querySelectorAll('.delivery-option').forEach(opt => {
+        opt.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        opt.classList.add('bg-surface-container-low', 'text-on-surface');
+      });
+      const parentLabel = radio.closest('.delivery-option');
+      if (parentLabel && radio.checked) {
+        parentLabel.classList.remove('bg-surface-container-low', 'text-on-surface');
+        parentLabel.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+      }
+    });
+  });
+
+  // Submission validation feedback
+  const submitBtn = document.getElementById('submitStepBtn');
+  const consentLegal = document.getElementById('consentLegal');
+
+  submitBtn?.addEventListener('click', () => {
+    if (consentLegal && !consentLegal.checked) {
+      alert("Veuillez cocher la déclaration sur l'honneur avant de poursuivre.");
+      consentLegal.focus();
+      return;
+    }
+    submitBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">autorenew</span> Transmission sécurisée...';
+    submitBtn.classList.add('opacity-90');
+    setTimeout(() => {
+      submitBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">check</span> Demande transmise';
+      submitBtn.classList.replace('bg-primary', 'bg-[#065f46]');
+    }, 1200);
+  });
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(10,37,64,0.06)]" data-active-classes="text-secondary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center gap-0.5 min-w-[64px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="accueil" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-badge text-label-badge">Accueil</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-w-[64px] min-h-[44px] transition-colors text-secondary font-semibold" data-path="nouvelle-demande" href="#"><span class="material-symbols-outlined text-[22px]">note_add</span><span class="font-label-badge text-label-badge">Demande</span></a><a class="relative flex flex-col items-center justify-center gap-0.5 min-w-[64px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="mes-dossiers" href="#"><div class="relative flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">folder_open</span><span class="absolute -top-1 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-secondary text-on-secondary font-label-badge text-[10px] leading-4 flex items-center justify-center font-bold">2</span></div><span class="font-label-badge text-label-badge">Dossiers</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[64px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="verifier-un-acte" href="#"><span class="material-symbols-outlined text-[22px]">qr_code_scanner</span><span class="font-label-badge text-label-badge">Vérifier</span></a></div></nav></body></html>

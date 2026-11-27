@@ -1,0 +1,6 @@
+{
+  "name": "Portail Citoyen État Civil • Douala Cameroun (BUNEC)",
+  "description": "Portail officiel d'état civil de la Communauté Urbaine de Douala (BUNEC / MINAT), coffre-fort numérique, actes de naissance certifiés, vérification QR Code et suivi des démarches citoyennes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

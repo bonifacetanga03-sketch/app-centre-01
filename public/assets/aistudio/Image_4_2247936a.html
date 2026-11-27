@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+
+<html lang="fr"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-secondary-container": "#00217a", "tertiary-fixed": "#ffdbca", "on-tertiary-fixed-variant": "#763300", "on-primary-fixed": "#001c37", "on-primary-container": "#768dad", "inverse-surface": "#233144", "on-tertiary": "#ffffff", "outline": "#74777e", "error": "#ba1a1a", "on-primary": "#ffffff", "primary-container": "#0a2540", "surface": "#f8f9ff", "on-secondary-fixed-variant": "#173bab", "secondary-container": "#708cfd", "surface-container": "#e6eeff", "on-tertiary-fixed": "#331200", "outline-variant": "#c4c6ce", "secondary-fixed": "#dde1ff", "on-background": "#0d1c2f", "surface-bright": "#f8f9ff", "surface-dim": "#ccdbf4", "on-primary-fixed-variant": "#314865", "on-surface-variant": "#43474d", "primary": "#000f22", "on-secondary": "#ffffff", "tertiary-fixed-dim": "#ffb68e", "background": "#f8f9ff", "surface-tint": "#49607e", "surface-container-high": "#dde9ff", "tertiary-container": "#401800", "on-tertiary-container": "#d86e28", "on-error": "#ffffff", "inverse-on-surface": "#ebf1ff", "surface-container-highest": "#d5e3fd", "surface-container-lowest": "#ffffff", "on-error-container": "#93000a", "tertiary": "#1e0800", "on-secondary-fixed": "#001453", "error-container": "#ffdad6", "primary-fixed": "#d2e4ff", "secondary-fixed-dim": "#b8c4ff", "primary-fixed-dim": "#b0c8eb", "surface-variant": "#d5e3fd", "secondary": "#3755c3", "inverse-primary": "#b0c8eb", "surface-container-low": "#eff4ff", "on-surface": "#0d1c2f" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-xs": "0.25rem", "margin-sm": "1rem", "gutter-sm": "1rem", "space-xl": "2.5rem", "margin": "2rem", "space-sm": "0.5rem", "gutter": "1.5rem", "space-lg": "1.5rem", "space-md": "1rem" }, "fontFamily": { "headline-lg-mobile": ["\"Source Serif 4\""], "body-md": ["Inter"], "display-hero": ["\"Source Serif 4\""], "title-md": ["Inter"], "display-hero-mobile": ["\"Source Serif 4\""], "label-lg": ["Inter"], "headline-md": ["\"Source Serif 4\""], "body-lg": ["Inter"], "label-md": ["Inter"], "label-badge": ["Inter"], "headline-sm": ["\"Source Serif 4\""], "body-sm": ["Inter"], "headline-lg": ["\"Source Serif 4\"" ] }, "fontSize": { "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "body-md": ["15px", {"lineHeight": "24px", "fontWeight": "400"}], "display-hero": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "600"}], "title-md": ["18px", {"lineHeight": "26px", "fontWeight": "600"}], "display-hero-mobile": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}], "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}], "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}], "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.03em", "fontWeight": "600"}], "label-badge": ["11px", {"lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "700"}], "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}], "body-sm": ["13px", {"lineHeight": "20px", "fontWeight": "400"}], "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.015em", "fontWeight": "600"}] } } } }</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(10,37,64,0.04)]"><div class="h-16 px-gutter-sm flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="flex flex-col"><div class="flex items-center gap-1"><span class="w-1.5 h-3.5 bg-secondary rounded-sm"></span><span class="font-headline-sm text-headline-sm text-primary tracking-tight">État Civil</span></div><span class="font-label-badge text-label-badge uppercase tracking-wider text-on-surface-variant">Portail Citoyen • Historique Des Actes</span></div></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications officielles" class="relative w-11 h-11 rounded-lg flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="w-11 h-11 flex items-center justify-center"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/AEtjO1VMxjXHSvHIl9yf_a0ZIXD_aM-t4n8GQNxhrtH-J9C526C0nuTJeajio7KY48bcks7JixJnpEZQcKKTjxTvXDeoYi6IUYX8o4OwkjZJmkjaItUyJsBIM2shheTwKt1AUhsyFCY6LurZm7XhOjSfDEU4UU9eYJarAsvRpI6fDd_QRhiaub2rCtsQRDLxhtdP6-DTAfHuY5yANnVX7b4ulFqVoyN1lE3Ok7prY49Kgc1HGvunMZuFnLkZ"/></div></div></div></header><main class="flex flex-col relative w-full pt-16 pb-28 px-gutter-sm bg-surface flex-1"><div class="flex flex-col w-full pb-8">
+<!-- Title & Subtitle Banner -->
+<div class="flex flex-col mb-space-md">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">Historique &amp; Coffre-fort</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Tous vos actes d'état civil générés et certifiés</p>
+</div>
+<div class="flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high shadow-sm text-secondary">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">lock</span>
+</div>
+</div>
+</div>
+<!-- Search & View Layout Toggle Controls -->
+<div class="flex items-center gap-space-xs mb-space-sm">
+<div class="flex-1 flex items-center bg-surface-container-lowest rounded-full px-3 py-2 shadow-sm">
+<span class="material-symbols-outlined text-[19px] text-outline mr-2">search</span>
+<input class="w-full bg-transparent text-on-surface font-body-sm text-body-sm outline-none placeholder:text-outline-variant" placeholder="Rechercher acte, réf, titulaire..." type="search"/>
+</div>
+<div class="flex items-center bg-surface-container-lowest rounded-full p-1 shadow-sm">
+<button aria-label="Vue grille" class="w-8 h-8 rounded-full flex items-center justify-center bg-primary-container text-on-primary transition-all shadow-sm" id="toggle-grid-btn">
+<span class="material-symbols-outlined text-[18px]">grid_view</span>
+</button>
+<button aria-label="Vue liste" class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-primary transition-all" id="toggle-list-btn">
+<span class="material-symbols-outlined text-[18px]">view_list</span>
+</button>
+</div>
+</div>
+<!-- Filter Chips (Horizontal Scrollable) -->
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-1 mb-space-md -mx-gutter-sm px-gutter-sm">
+<button class="filter-chip active flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shrink-0 shadow-sm transition-transform active:scale-95">
+<span>Tous</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface/20 text-on-primary font-label-badge text-[10px] leading-tight">8</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md shrink-0 shadow-sm transition-transform active:scale-95">
+<span>Naissances</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-on-surface font-label-badge text-[10px] leading-tight">4</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md shrink-0 shadow-sm transition-transform active:scale-95">
+<span>Mariages</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-on-surface font-label-badge text-[10px] leading-tight">2</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md shrink-0 shadow-sm transition-transform active:scale-95">
+<span>Décès</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-on-surface font-label-badge text-[10px] leading-tight">1</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md shrink-0 shadow-sm transition-transform active:scale-95">
+<span>Extraits certifiés</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-on-surface font-label-badge text-[10px] leading-tight">5</span>
+</button>
+<button class="filter-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md shrink-0 shadow-sm transition-transform active:scale-95">
+<span>Pré-déclarations</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-on-surface font-label-badge text-[10px] leading-tight">1</span>
+</button>
+</div>
+<!-- Civic Security Bar -->
+<div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low shadow-sm mb-space-md">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<span class="font-label-badge text-label-badge text-on-surface">8 documents horodatés RGS** &amp; certifiés 2D-Doc</span>
+</div>
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="font-label-badge text-label-badge tracking-wider uppercase">Conforme eIDAS</span>
+</div>
+</div>
+<!-- Documents Gallery: Responsive 2-Column Grid -->
+<div class="grid grid-cols-2 gap-space-sm mb-space-xl" id="gallery-container">
+<!-- Card 1: Copie Intégrale Naissance -->
+<div class="document-card group flex flex-col bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden relative">
+<!-- Thumbnail Visual Simulation -->
+<div class="relative w-full aspect-[4/5] bg-surface-container-low p-2.5 flex flex-col justify-between overflow-hidden cursor-pointer">
+<!-- Miniature tricolor header band -->
+<div class="flex h-1 w-full rounded-full overflow-hidden shadow-xs">
+<div class="w-1/3 bg-[#002664]"></div>
+<div class="w-1/3 bg-[#ffffff]"></div>
+<div class="w-1/3 bg-[#ed2939]"></div>
+</div>
+<!-- Republic Marianne silhouette / stamp backdrop -->
+<div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[80px] text-primary">account_balance</span>
+</div>
+<!-- Badges on Preview -->
+<div class="flex items-center justify-between relative z-10">
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-highest text-primary font-label-badge text-[9px] tracking-wide uppercase font-semibold">
+            Copie intégrale
+          </span>
+<button class="w-6 h-6 rounded-full bg-surface/80 flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[15px]">more_vert</span>
+</button>
+</div>
+<!-- Miniature Stylized Document Body Lines -->
+<div class="flex flex-col gap-1 my-auto px-1 opacity-60">
+<div class="h-1.5 bg-on-surface-variant/30 rounded-full w-4/5 mx-auto"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-full"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-11/12"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-4/6"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-5/6"></div>
+</div>
+<!-- Miniature Authenticity Watermark & 2D-Doc stamp -->
+<div class="flex items-end justify-between relative z-10 pt-1">
+<!-- 2D-Doc Miniature QR visual -->
+<div class="w-6 h-6 bg-primary-container p-0.5 rounded shadow-xs flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[14px]">qr_code_2</span>
+</div>
+<div class="flex items-center gap-0.5 px-1.5 py-0.5 rounded-sm bg-surface-container-high/90 text-secondary font-label-badge text-[8px] font-bold">
+<span class="material-symbols-outlined text-[10px]">verified_user</span>
+<span>RGS**</span>
+</div>
+</div>
+</div>
+<!-- Card Metadata -->
+<div class="flex flex-col p-2.5 flex-1 justify-between bg-surface-container-lowest">
+<div>
+<span class="font-label-badge text-[9px] text-outline font-mono uppercase tracking-wider block">#DEM-2025-08491</span>
+<h2 class="font-headline-sm text-[14px] leading-snug text-primary font-semibold mt-0.5 line-clamp-1">Acte Naissance • Sarah DUPONT</h2>
+<p class="font-body-sm text-[11px] leading-tight text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-secondary">verified</span>
+<span>25 Oct. 2025 • Scellé</span>
+</p>
+</div>
+<!-- Quick Action Bar -->
+<div class="flex items-center justify-between mt-2.5 pt-2 bg-surface-container-lowest">
+<button class="flex items-center gap-1 text-secondary font-label-badge text-[10px] uppercase font-bold hover:underline">
+<span class="material-symbols-outlined text-[15px]">visibility</span>
+<span>Aperçu</span>
+</button>
+<button class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-secondary hover:text-on-secondary transition-colors" title="Télécharger le duplicata scellé">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 2: Extrait avec Filiation Naissance -->
+<div class="document-card group flex flex-col bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden relative">
+<div class="relative w-full aspect-[4/5] bg-surface-container-low p-2.5 flex flex-col justify-between overflow-hidden cursor-pointer">
+<div class="flex h-1 w-full rounded-full overflow-hidden shadow-xs">
+<div class="w-1/3 bg-[#002664]"></div>
+<div class="w-1/3 bg-[#ffffff]"></div>
+<div class="w-1/3 bg-[#ed2939]"></div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[80px] text-primary">child_care</span>
+</div>
+<div class="flex items-center justify-between relative z-10">
+<span class="px-1.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-badge text-[9px] tracking-wide uppercase font-semibold">
+            Extrait filiation
+          </span>
+<button class="w-6 h-6 rounded-full bg-surface/80 flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[15px]">more_vert</span>
+</button>
+</div>
+<div class="flex flex-col gap-1 my-auto px-1 opacity-60">
+<div class="h-1.5 bg-on-surface-variant/30 rounded-full w-3/4 mx-auto"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-full"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-4/5"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-2/3"></div>
+</div>
+<div class="flex items-end justify-between relative z-10 pt-1">
+<div class="w-6 h-6 bg-primary-container p-0.5 rounded shadow-xs flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[14px]">qr_code_2</span>
+</div>
+<div class="flex items-center gap-0.5 px-1.5 py-0.5 rounded-sm bg-surface-container-high/90 text-secondary font-label-badge text-[8px] font-bold">
+<span class="material-symbols-outlined text-[10px]">verified_user</span>
+<span>2D-DOC</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col p-2.5 flex-1 justify-between bg-surface-container-lowest">
+<div>
+<span class="font-label-badge text-[9px] text-outline font-mono uppercase tracking-wider block">#NAI-2025-01044</span>
+<h2 class="font-headline-sm text-[14px] leading-snug text-primary font-semibold mt-0.5 line-clamp-1">Extrait • Thomas DUPONT</h2>
+<p class="font-body-sm text-[11px] leading-tight text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-secondary">verified</span>
+<span>18 Sep. 2025 • Scellé</span>
+</p>
+</div>
+<div class="flex items-center justify-between mt-2.5 pt-2 bg-surface-container-lowest">
+<button class="flex items-center gap-1 text-secondary font-label-badge text-[10px] uppercase font-bold hover:underline">
+<span class="material-symbols-outlined text-[15px]">visibility</span>
+<span>Aperçu</span>
+</button>
+<button class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-secondary hover:text-on-secondary transition-colors" title="Télécharger le duplicata scellé">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 3: Acte de Mariage -->
+<div class="document-card group flex flex-col bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden relative">
+<div class="relative w-full aspect-[4/5] bg-surface-container-low p-2.5 flex flex-col justify-between overflow-hidden cursor-pointer">
+<div class="flex h-1 w-full rounded-full overflow-hidden shadow-xs">
+<div class="w-1/3 bg-[#002664]"></div>
+<div class="w-1/3 bg-[#ffffff]"></div>
+<div class="w-1/3 bg-[#ed2939]"></div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[80px] text-primary">favorite</span>
+</div>
+<div class="flex items-center justify-between relative z-10">
+<span class="px-1.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-badge text-[9px] tracking-wide uppercase font-semibold">
+            Copie intégrale
+          </span>
+<button class="w-6 h-6 rounded-full bg-surface/80 flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[15px]">more_vert</span>
+</button>
+</div>
+<div class="flex flex-col gap-1 my-auto px-1 opacity-60">
+<div class="h-1.5 bg-on-surface-variant/30 rounded-full w-5/6 mx-auto"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-full"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-full"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-3/4"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-1/2"></div>
+</div>
+<div class="flex items-end justify-between relative z-10 pt-1">
+<div class="w-6 h-6 bg-primary-container p-0.5 rounded shadow-xs flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[14px]">qr_code_2</span>
+</div>
+<div class="flex items-center gap-0.5 px-1.5 py-0.5 rounded-sm bg-surface-container-high/90 text-secondary font-label-badge text-[8px] font-bold">
+<span class="material-symbols-outlined text-[10px]">schedule</span>
+<span>Horodaté</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col p-2.5 flex-1 justify-between bg-surface-container-lowest">
+<div>
+<span class="font-label-badge text-[9px] text-outline font-mono uppercase tracking-wider block">#MAR-2024-00431</span>
+<h2 class="font-headline-sm text-[14px] leading-snug text-primary font-semibold mt-0.5 line-clamp-1">Mariage • DUPONT &amp; LEROY</h2>
+<p class="font-body-sm text-[11px] leading-tight text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-secondary">schedule</span>
+<span>12 Jan. 2024 • Certifié</span>
+</p>
+</div>
+<div class="flex items-center justify-between mt-2.5 pt-2 bg-surface-container-lowest">
+<button class="flex items-center gap-1 text-secondary font-label-badge text-[10px] uppercase font-bold hover:underline">
+<span class="material-symbols-outlined text-[15px]">visibility</span>
+<span>Aperçu</span>
+</button>
+<button class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-secondary hover:text-on-secondary transition-colors" title="Télécharger le duplicata scellé">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 4: Certificat de PACS -->
+<div class="document-card group flex flex-col bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden relative">
+<div class="relative w-full aspect-[4/5] bg-surface-container-low p-2.5 flex flex-col justify-between overflow-hidden cursor-pointer">
+<div class="flex h-1 w-full rounded-full overflow-hidden shadow-xs">
+<div class="w-1/3 bg-[#002664]"></div>
+<div class="w-1/3 bg-[#ffffff]"></div>
+<div class="w-1/3 bg-[#ed2939]"></div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[80px] text-primary">handshake</span>
+</div>
+<div class="flex items-center justify-between relative z-10">
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-high text-primary font-label-badge text-[9px] tracking-wide uppercase font-semibold">
+            Certificat PACS
+          </span>
+<button class="w-6 h-6 rounded-full bg-surface/80 flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[15px]">more_vert</span>
+</button>
+</div>
+<div class="flex flex-col gap-1 my-auto px-1 opacity-60">
+<div class="h-1.5 bg-on-surface-variant/30 rounded-full w-2/3 mx-auto"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-full"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-5/6"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-3/5"></div>
+</div>
+<div class="flex items-end justify-between relative z-10 pt-1">
+<div class="w-6 h-6 bg-primary-container p-0.5 rounded shadow-xs flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[14px]">qr_code_2</span>
+</div>
+<div class="flex items-center gap-0.5 px-1.5 py-0.5 rounded-sm bg-surface-container-high/90 text-secondary font-label-badge text-[8px] font-bold">
+<span class="material-symbols-outlined text-[10px]">verified_user</span>
+<span>RGS**</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col p-2.5 flex-1 justify-between bg-surface-container-lowest">
+<div>
+<span class="font-label-badge text-[9px] text-outline font-mono uppercase tracking-wider block">#PCS-2023-09120</span>
+<h2 class="font-headline-sm text-[14px] leading-snug text-primary font-semibold mt-0.5 line-clamp-1">PACS • DUPONT &amp; MOREAU</h2>
+<p class="font-body-sm text-[11px] leading-tight text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-secondary">verified</span>
+<span>04 Nov. 2023 • Scellé</span>
+</p>
+</div>
+<div class="flex items-center justify-between mt-2.5 pt-2 bg-surface-container-lowest">
+<button class="flex items-center gap-1 text-secondary font-label-badge text-[10px] uppercase font-bold hover:underline">
+<span class="material-symbols-outlined text-[15px]">visibility</span>
+<span>Aperçu</span>
+</button>
+<button class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-secondary hover:text-on-secondary transition-colors" title="Télécharger le duplicata scellé">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 5: Pré-déclaration de Naissance -->
+<div class="document-card group flex flex-col bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden relative">
+<div class="relative w-full aspect-[4/5] bg-surface-container-low p-2.5 flex flex-col justify-between overflow-hidden cursor-pointer">
+<div class="flex h-1 w-full rounded-full overflow-hidden shadow-xs">
+<div class="w-1/3 bg-[#002664]"></div>
+<div class="w-1/3 bg-[#ffffff]"></div>
+<div class="w-1/3 bg-[#ed2939]"></div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[80px] text-primary">assignment_turned_in</span>
+</div>
+<div class="flex items-center justify-between relative z-10">
+<span class="px-1.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-badge text-[9px] tracking-wide uppercase font-semibold">
+            Pré-déclaration
+          </span>
+<button class="w-6 h-6 rounded-full bg-surface/80 flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[15px]">more_vert</span>
+</button>
+</div>
+<div class="flex flex-col gap-1 my-auto px-1 opacity-60">
+<div class="h-1.5 bg-on-surface-variant/30 rounded-full w-4/5 mx-auto"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-full"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-11/12"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-3/5"></div>
+</div>
+<div class="flex items-end justify-between relative z-10 pt-1">
+<div class="w-6 h-6 bg-primary-container p-0.5 rounded shadow-xs flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[14px]">qr_code_2</span>
+</div>
+<div class="flex items-center gap-0.5 px-1.5 py-0.5 rounded-sm bg-surface-container-high/90 text-secondary font-label-badge text-[8px] font-bold">
+<span class="material-symbols-outlined text-[10px]">mark_email_read</span>
+<span>Validé</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col p-2.5 flex-1 justify-between bg-surface-container-lowest">
+<div>
+<span class="font-label-badge text-[9px] text-outline font-mono uppercase tracking-wider block">#PRD-2023-00082</span>
+<h2 class="font-headline-sm text-[14px] leading-snug text-primary font-semibold mt-0.5 line-clamp-1">Pré-déclaration • Léo DUPONT</h2>
+<p class="font-body-sm text-[11px] leading-tight text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-secondary">verified</span>
+<span>14 Aoû. 2023 • Officiel</span>
+</p>
+</div>
+<div class="flex items-center justify-between mt-2.5 pt-2 bg-surface-container-lowest">
+<button class="flex items-center gap-1 text-secondary font-label-badge text-[10px] uppercase font-bold hover:underline">
+<span class="material-symbols-outlined text-[15px]">visibility</span>
+<span>Aperçu</span>
+</button>
+<button class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-secondary hover:text-on-secondary transition-colors" title="Télécharger le duplicata scellé">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Card 6: Acte de Décès Certifié -->
+<div class="document-card group flex flex-col bg-surface-container-lowest rounded-xl shadow-sm hover:shadow-md transition-all duration-200 overflow-hidden relative">
+<div class="relative w-full aspect-[4/5] bg-surface-container-low p-2.5 flex flex-col justify-between overflow-hidden cursor-pointer">
+<div class="flex h-1 w-full rounded-full overflow-hidden shadow-xs">
+<div class="w-1/3 bg-[#002664]"></div>
+<div class="w-1/3 bg-[#ffffff]"></div>
+<div class="w-1/3 bg-[#ed2939]"></div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center opacity-5 pointer-events-none">
+<span class="material-symbols-outlined text-[80px] text-primary">history_edu</span>
+</div>
+<div class="flex items-center justify-between relative z-10">
+<span class="px-1.5 py-0.5 rounded-full bg-surface-container-highest text-primary font-label-badge text-[9px] tracking-wide uppercase font-semibold">
+            Acte de décès
+          </span>
+<button class="w-6 h-6 rounded-full bg-surface/80 flex items-center justify-center text-outline hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[15px]">more_vert</span>
+</button>
+</div>
+<div class="flex flex-col gap-1 my-auto px-1 opacity-60">
+<div class="h-1.5 bg-on-surface-variant/30 rounded-full w-4/5 mx-auto"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-full"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-3/4"></div>
+<div class="h-1 bg-outline-variant/40 rounded-full w-5/6"></div>
+</div>
+<div class="flex items-end justify-between relative z-10 pt-1">
+<div class="w-6 h-6 bg-primary-container p-0.5 rounded shadow-xs flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-[14px]">qr_code_2</span>
+</div>
+<div class="flex items-center gap-0.5 px-1.5 py-0.5 rounded-sm bg-surface-container-high/90 text-secondary font-label-badge text-[8px] font-bold">
+<span class="material-symbols-outlined text-[10px]">verified_user</span>
+<span>RGS**</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col p-2.5 flex-1 justify-between bg-surface-container-lowest">
+<div>
+<span class="font-label-badge text-[9px] text-outline font-mono uppercase tracking-wider block">#DEC-2022-00192</span>
+<h2 class="font-headline-sm text-[14px] leading-snug text-primary font-semibold mt-0.5 line-clamp-1">Acte Décès • Paul DUPONT</h2>
+<p class="font-body-sm text-[11px] leading-tight text-on-surface-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-secondary">verified</span>
+<span>02 Fév. 2022 • Scellé</span>
+</p>
+</div>
+<div class="flex items-center justify-between mt-2.5 pt-2 bg-surface-container-lowest">
+<button class="flex items-center gap-1 text-secondary font-label-badge text-[10px] uppercase font-bold hover:underline">
+<span class="material-symbols-outlined text-[15px]">visibility</span>
+<span>Aperçu</span>
+</button>
+<button class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-primary hover:bg-secondary hover:text-on-secondary transition-colors" title="Télécharger le duplicata scellé">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Safe Storage Info & Bottom Action Callout -->
+<div class="flex flex-col p-4 rounded-xl bg-surface-container-lowest shadow-sm mb-4">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">shield</span>
+<span class="font-title-md text-[14px] text-primary font-semibold">Coffre-fort d'État Chiffré</span>
+</div>
+<span class="font-label-badge text-label-badge text-outline">8 / 50 actes</span>
+</div>
+<!-- Mini Progress bar -->
+<div class="w-full h-1.5 bg-surface-container-high rounded-full overflow-hidden mb-3">
+<div class="h-full bg-secondary rounded-full" style="width: 16%;"></div>
+</div>
+<div class="flex items-center justify-between">
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[12px]">Validité permanente avec certification cryptographique d'État.</p>
+</div>
+<button class="mt-3.5 w-full h-11 bg-primary-container text-on-primary font-label-lg text-label-lg rounded-xl flex items-center justify-center gap-2 hover:bg-secondary transition-colors shadow-sm active:scale-[0.99]">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Nouvelle demande d'acte</span>
+</button>
+</div>
+<!-- Interactive Quick Sheet / Overflow Action Dialog (Micro-Interaction) -->
+<div class="fixed inset-0 z-50 bg-primary/40 backdrop-blur-xs hidden items-end justify-center" id="quick-action-sheet">
+<div class="w-full max-w-lg bg-surface-container-lowest rounded-t-2xl p-4 shadow-xl flex flex-col gap-2 animate-in slide-in-from-bottom duration-200">
+<div class="w-10 h-1 bg-outline-variant rounded-full mx-auto mb-2"></div>
+<div class="flex items-center justify-between px-2 pb-2">
+<div class="flex flex-col">
+<span class="font-label-badge text-label-badge text-outline uppercase tracking-wider" id="sheet-ref">#DEM-2025-08491</span>
+<span class="font-title-md text-primary font-semibold" id="sheet-title">Acte de Naissance</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-outline" id="close-sheet-btn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-1 mt-1">
+<button class="flex items-center gap-3 w-full p-3 rounded-lg hover:bg-surface-container-low text-primary text-left font-body-md text-body-md transition-colors">
+<span class="material-symbols-outlined text-secondary text-[22px]">download</span>
+<span>Télécharger le duplicata scellé (PDF/A)</span>
+</button>
+<button class="flex items-center gap-3 w-full p-3 rounded-lg hover:bg-surface-container-low text-primary text-left font-body-md text-body-md transition-colors">
+<span class="material-symbols-outlined text-secondary text-[22px]">share</span>
+<span>Partager un lien de vérification officiel</span>
+</button>
+<button class="flex items-center gap-3 w-full p-3 rounded-lg hover:bg-surface-container-low text-primary text-left font-body-md text-body-md transition-colors">
+<span class="material-symbols-outlined text-secondary text-[22px]">verified</span>
+<span>Vérifier le cachet électronique (2D-Doc)</span>
+</button>
+<button class="flex items-center gap-3 w-full p-3 rounded-lg hover:bg-surface-container-low text-error text-left font-body-md text-body-md transition-colors">
+<span class="material-symbols-outlined text-error text-[22px]">visibility_off</span>
+<span>Masquer du coffre-fort local</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  // View Toggle Micro-interaction
+  const gridBtn = document.getElementById('toggle-grid-btn');
+  const listBtn = document.getElementById('toggle-list-btn');
+  const gallery = document.getElementById('gallery-container');
+
+  if (gridBtn && listBtn && gallery) {
+    gridBtn.addEventListener('click', () => {
+      gallery.className = "grid grid-cols-2 gap-space-sm mb-space-xl";
+      gridBtn.className = "w-8 h-8 rounded-full flex items-center justify-center bg-primary-container text-on-primary transition-all shadow-sm";
+      listBtn.className = "w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-primary transition-all";
+    });
+
+    listBtn.addEventListener('click', () => {
+      gallery.className = "flex flex-col gap-space-sm mb-space-xl";
+      listBtn.className = "w-8 h-8 rounded-full flex items-center justify-center bg-primary-container text-on-primary transition-all shadow-sm";
+      gridBtn.className = "w-8 h-8 rounded-full flex items-center justify-center text-outline hover:text-primary transition-all";
+    });
+  }
+
+  // Filter Chips Active state toggle
+  const chips = document.querySelectorAll('.filter-chip');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => {
+        c.className = "filter-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-label-md text-label-md shrink-0 shadow-sm transition-transform active:scale-95";
+        const badge = c.querySelector('span:last-child');
+        if (badge) badge.className = "px-1.5 py-0.2 rounded-full bg-surface-container text-on-surface font-label-badge text-[10px] leading-tight";
+      });
+      chip.className = "filter-chip active flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shrink-0 shadow-sm transition-transform active:scale-95";
+      const activeBadge = chip.querySelector('span:last-child');
+      if (activeBadge) activeBadge.className = "px-1.5 py-0.2 rounded-full bg-surface/20 text-on-primary font-label-badge text-[10px] leading-tight";
+    });
+  });
+
+  // Action Menu Sheet Interaction
+  const sheet = document.getElementById('quick-action-sheet');
+  const closeSheetBtn = document.getElementById('close-sheet-btn');
+  const moreBtns = document.querySelectorAll('.document-card button:has(.material-symbols-outlined)');
+
+  document.querySelectorAll('.document-card .material-symbols-outlined:contains("more_vert"), .document-card span:empty').forEach(btn => {
+    btn.parentElement.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (sheet) sheet.classList.remove('hidden');
+      if (sheet) sheet.classList.add('flex');
+    });
+  });
+
+  if (closeSheetBtn && sheet) {
+    closeSheetBtn.addEventListener('click', () => {
+      sheet.classList.add('hidden');
+      sheet.classList.remove('flex');
+    });
+    sheet.addEventListener('click', (e) => {
+      if (e.target === sheet) {
+        sheet.classList.add('hidden');
+        sheet.classList.remove('flex');
+      }
+    });
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-2px_12px_rgba(10,37,64,0.06)]" data-active-classes="text-secondary font-semibold"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="accueil" href="#"><span class="material-symbols-outlined text-[22px]">home</span><span class="font-label-badge text-label-badge">Accueil</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="nouvelle-demande" href="#"><span class="material-symbols-outlined text-[22px]">note_add</span><span class="font-label-badge text-label-badge">Demande</span></a><a class="relative flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="mes-dossiers" href="#"><div class="relative flex items-center justify-center"><span class="material-symbols-outlined text-[22px]">folder_open</span><span class="absolute -top-1 -right-2 min-w-[16px] h-4 px-1 rounded-full bg-secondary text-on-secondary font-label-badge text-[10px] leading-4 flex items-center justify-center font-bold">2</span></div><span class="font-label-badge text-label-badge">Dossiers</span></a><a aria-current="page" class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] transition-colors text-secondary font-semibold" data-path="historique-des-actes" href="#"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span class="font-label-badge text-label-badge">Actes</span></a><a class="flex flex-col items-center justify-center gap-0.5 min-w-[56px] min-h-[44px] text-on-surface-variant hover:text-on-surface transition-colors" data-path="verifier-un-acte" href="#"><span class="material-symbols-outlined text-[22px]">qr_code_scanner</span><span class="font-label-badge text-label-badge">Vérifier</span></a></div></nav></body></html>

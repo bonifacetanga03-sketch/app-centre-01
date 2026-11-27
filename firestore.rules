@@ -1,0 +1,247 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable hardened primitives
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function userProfileExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'photoUrl', 'cniNumber', 'arrondissement', 'createdAt', 'updatedAt'])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500))
+        && (!('cniNumber' in data) || (data.cniNumber is string && data.cniNumber.size() <= 40))
+        && (!('arrondissement' in data) || (data.arrondissement is string && data.arrondissement.size() <= 160))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidDossierStep(step) {
+      return step is map
+        && step.keys().hasAll(['label', 'date', 'detail', 'completed'])
+        && step.keys().hasOnly(['label', 'date', 'detail', 'completed'])
+        && step.label is string && step.label.size() >= 1 && step.label.size() <= 200
+        && step.date is string && step.date.size() >= 1 && step.date.size() <= 40
+        && step.detail is string && step.detail.size() >= 1 && step.detail.size() <= 200
+        && step.completed is bool;
+    }
+
+    function isValidDossier(data, dossierId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'reference', 'title', 'type', 'titulaire',
+          'dateDepot', 'centre', 'status', 'statusLabel', 'progressPercent',
+          'steps', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'reference', 'title', 'type', 'titulaire',
+          'dateDepot', 'centre', 'centreRetrait', 'status', 'statusLabel', 'progressPercent',
+          'currentStepLabel', 'actRef', 'steps', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == dossierId && data.id.size() >= 1 && data.id.size() <= 80 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.reference is string && data.reference.size() >= 4 && data.reference.size() <= 40 && data.reference.matches('^#[A-Z0-9\\-]+$')
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 160
+        && data.type is string && data.type in ['Naissance', 'Mariage', 'Décès', 'Coutumier']
+        && data.titulaire is string && data.titulaire.size() >= 2 && data.titulaire.size() <= 160
+        && data.dateDepot is string && data.dateDepot.size() >= 2 && data.dateDepot.size() <= 40
+        && data.centre is string && data.centre.size() >= 2 && data.centre.size() <= 160
+        && (!('centreRetrait' in data) || (data.centreRetrait is string && data.centreRetrait.size() <= 160))
+        && data.status is string && data.status in ['ready', 'progress', 'archived']
+        && data.statusLabel is string && data.statusLabel.size() >= 2 && data.statusLabel.size() <= 40
+        && data.progressPercent is number && data.progressPercent >= 0 && data.progressPercent <= 100
+        && (!('currentStepLabel' in data) || (data.currentStepLabel is string && data.currentStepLabel.size() <= 160))
+        && (!('actRef' in data) || (data.actRef is string && data.actRef.size() <= 40))
+        && data.steps is list && data.steps.size() >= 1 && data.steps.size() <= 10 && isValidDossierStep(data.steps[0])
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data, notifId) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'title', 'message', 'timeAgo', 'category',
+          'group', 'unread', 'accentColor', 'tag', 'icon', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'ownerId', 'title', 'message', 'timeAgo', 'category',
+          'group', 'unread', 'accentColor', 'tag', 'icon', 'actRef', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == notifId && data.id.size() >= 1 && data.id.size() <= 80 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 160
+        && data.message is string && data.message.size() >= 2 && data.message.size() <= 600
+        && data.timeAgo is string && data.timeAgo.size() >= 1 && data.timeAgo.size() <= 40
+        && data.category is string && data.category in ['urgent', 'demarches', 'infos']
+        && data.group is string && data.group in ['today', 'yesterday', 'this-week']
+        && data.unread is bool
+        && data.accentColor is string && data.accentColor.size() >= 3 && data.accentColor.size() <= 20
+        && data.tag is string && data.tag.size() >= 1 && data.tag.size() <= 60
+        && data.icon is string && data.icon.size() >= 1 && data.icon.size() <= 40
+        && (!('actRef' in data) || (data.actRef is string && data.actRef.size() <= 40))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidExportPreference(data) {
+      return data.keys().hasAll([
+          'ownerId', 'format', 'dpi', 'palette', 'enable2DDoc', 'enableBUNEC',
+          'watermarkOpacity', 'antiCopyWarning', 'otpEncryption', 'maskFiliation',
+          'linkValidity', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'format', 'dpi', 'palette', 'enable2DDoc', 'enableBUNEC',
+          'watermarkOpacity', 'antiCopyWarning', 'otpEncryption', 'maskFiliation',
+          'linkValidity', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == request.auth.uid && isValidId(data.ownerId)
+        && data.format is string && data.format in ['pdfa', '2ddoc', 'xml', 'tiff']
+        && data.dpi is number && data.dpi >= 150 && data.dpi <= 600
+        && data.palette is string && data.palette.size() >= 2 && data.palette.size() <= 100
+        && data.enable2DDoc is bool
+        && data.enableBUNEC is bool
+        && data.watermarkOpacity is number && data.watermarkOpacity >= 10 && data.watermarkOpacity <= 90
+        && data.antiCopyWarning is bool
+        && data.otpEncryption is bool
+        && data.maskFiliation is bool
+        && data.linkValidity is string && data.linkValidity.size() >= 2 && data.linkValidity.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Citizen User Profile (PII isolated, owner-only)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId) && isVerifiedUser();
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isVerifiedUser()
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isVerifiedUser()
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'photoUrl', 'cniNumber', 'arrondissement', 'updatedAt']);
+      allow delete: if false;
+
+      // Dossiers subcollection
+      match /dossiers/{dossierId} {
+        allow get: if isValidId(userId) && isValidId(dossierId) && isOwner(userId) && isVerifiedUser();
+        allow list: if isOwner(userId) && isVerifiedUser() && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(dossierId)
+          && isOwner(userId)
+          && isVerifiedUser()
+          && isValidDossier(incoming(), dossierId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId);
+        allow update: if isValidId(userId)
+          && isValidId(dossierId)
+          && isOwner(userId)
+          && isVerifiedUser()
+          && isValidDossier(incoming(), dossierId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && existing().status != 'archived'
+          && userProfileExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['centreRetrait', 'status', 'statusLabel', 'progressPercent', 'currentStepLabel', 'steps', 'actRef', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(dossierId) && isOwner(userId) && isVerifiedUser();
+      }
+
+      // Notifications subcollection
+      match /notifications/{notificationId} {
+        allow get: if isValidId(userId) && isValidId(notificationId) && isOwner(userId) && isVerifiedUser();
+        allow list: if isOwner(userId) && isVerifiedUser() && existing().ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(notificationId)
+          && isOwner(userId)
+          && isVerifiedUser()
+          && isValidNotification(incoming(), notificationId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId);
+        allow update: if isValidId(userId)
+          && isValidId(notificationId)
+          && isOwner(userId)
+          && isVerifiedUser()
+          && isValidNotification(incoming(), notificationId)
+          && incoming().id == existing().id
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['unread', 'timeAgo', 'updatedAt']);
+        allow delete: if isValidId(userId) && isValidId(notificationId) && isOwner(userId) && isVerifiedUser();
+      }
+
+      // Preferences subcollection (single doc 'export')
+      match /preferences/{prefId} {
+        allow get: if isValidId(userId) && prefId == 'export' && isOwner(userId) && isVerifiedUser();
+        allow list: if false;
+        allow create: if isValidId(userId)
+          && prefId == 'export'
+          && isOwner(userId)
+          && isVerifiedUser()
+          && isValidExportPreference(incoming())
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId);
+        allow update: if isValidId(userId)
+          && prefId == 'export'
+          && isOwner(userId)
+          && isVerifiedUser()
+          && isValidExportPreference(incoming())
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'format', 'dpi', 'palette', 'enable2DDoc', 'enableBUNEC',
+            'watermarkOpacity', 'antiCopyWarning', 'otpEncryption',
+            'maskFiliation', 'linkValidity', 'updatedAt'
+          ]);
+        allow delete: if false;
+      }
+    }
+  }
+}

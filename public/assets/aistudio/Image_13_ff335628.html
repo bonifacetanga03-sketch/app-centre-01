@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+  <title>Paramètres d'Exportation & Sécurité Numérique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#0a2540",
+            "primary-container": "#173b64",
+            "on-primary": "#ffffff",
+            secondary: "#2c5282",
+            "secondary-container": "#e2e8f0",
+            surface: "#f8f9ff",
+            "surface-dim": "#ccdbf4",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#eff4ff",
+            "surface-container": "#e3ecfc",
+            "surface-container-high": "#d4e2f8",
+            "on-surface": "#0d1c2f",
+            "on-surface-variant": "#495a70",
+            outline: "#7a8b9e",
+            "outline-variant": "#c5d2e2",
+            accent: "#1e3a8a",
+            success: "#15803d",
+            "success-container": "#dcfce7"
+          },
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8f9ff;
+      color: #0d1c2f;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif-title {
+      font-family: '"Source Serif 4"', serif;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 20px;
+      width: 20px;
+      border-radius: 50%;
+      background: #0a2540;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(10,37,64,0.3);
+      border: 2px solid #ffffff;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-surface pb-12">
+
+  <!-- Top AppBar Header -->
+  <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-md border-b border-outline-variant/40 px-4 py-3 flex items-center justify-between shadow-xs">
+    <div class="flex items-center gap-3">
+      <button onclick="history.back()" aria-label="Retour" class="w-10 h-10 rounded-full flex items-center justify-center text-primary hover:bg-surface-container active:scale-95 transition-all">
+        <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+      </button>
+      <div>
+        <h1 class="serif-title text-lg font-bold text-primary tracking-tight leading-none">Paramètres d'Export</h1>
+        <p class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold mt-0.5">Moteur de génération Python</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant/60">
+      <span class="material-symbols-outlined text-[16px] text-success" style="font-variation-settings: 'FILL' 1;">verified</span>
+      <span class="text-xs font-semibold text-primary">RGS**</span>
+    </div>
+  </header>
+
+  <!-- Main Scrollable Content -->
+  <main class="flex-1 px-4 pt-4 max-w-lg mx-auto w-full flex flex-col gap-5">
+
+    <!-- Overview Banner -->
+    <div class="bg-gradient-to-r from-primary to-primary-container text-white p-4 rounded-2xl shadow-sm relative overflow-hidden">
+      <div class="relative z-10">
+        <div class="flex items-center gap-2 mb-1 text-blue-200">
+          <span class="material-symbols-outlined text-[18px]">tune</span>
+          <span class="text-xs uppercase font-bold tracking-widest">Configuration Avancée</span>
+        </div>
+        <h2 class="serif-title text-xl font-bold mb-1">Règles d'exportation & Sûreté</h2>
+        <p class="text-xs text-blue-100 leading-relaxed">
+          Personnalisez la restitution graphique, l'intensité des marquages de sécurité et les formats d'encodage des actes officiels.
+        </p>
+      </div>
+      <div class="absolute -right-6 -bottom-6 opacity-10 pointer-events-none">
+        <span class="material-symbols-outlined text-[120px]">local_police</span>
+      </div>
+    </div>
+
+    <!-- SECTION 1: FORMAT DE SORTIE & RENDU VISUEL -->
+    <section class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/40 flex flex-col gap-4">
+      <div class="flex items-center justify-between pb-2 border-b border-surface-container">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-surface-container-low text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">picture_as_pdf</span>
+          </div>
+          <div>
+            <span class="text-[10px] uppercase font-bold tracking-wider text-secondary">Groupe 01</span>
+            <h3 class="serif-title font-bold text-base text-primary">Formats & Qualité du rendu</h3>
+          </div>
+        </div>
+        <span class="material-symbols-outlined text-outline text-[18px]">tune</span>
+      </div>
+
+      <!-- Dropdown 1: Format du fichier -->
+      <div class="flex flex-col gap-1.5">
+        <label for="format-select" class="text-xs font-semibold text-on-surface flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-secondary">description</span>
+          Format de fichier d'archivage
+        </label>
+        <div class="relative">
+          <select id="format-select" class="w-full bg-surface-container-low border border-outline-variant/60 text-on-surface text-sm rounded-xl px-3 py-2.5 appearance-none focus:outline-none focus:border-primary font-medium">
+            <option selected value="pdfa">PDF/A-2b (Archivage pérenne légal)</option>
+            <option value="2ddoc">PDF Sécurisé 2D-Doc ANTS</option>
+            <option value="xml">XML Signé PES-Civil</option>
+            <option value="tiff">TIFF Haute Résolution (600 DPI)</option>
+          </select>
+          <span class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-on-surface-variant text-[20px]">arrow_drop_down</span>
+        </div>
+        <p class="text-[11px] text-on-surface-variant">Conforme aux directives interministérielles de numérisation légale.</p>
+      </div>
+
+      <!-- Slider 1: Résolution d'impression (DPI) -->
+      <div class="flex flex-col gap-2 pt-1">
+        <div class="flex items-center justify-between">
+          <label for="slider-dpi" class="text-xs font-semibold text-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-secondary">aspect_ratio</span>
+            Résolution graphique (Finesse du cachet)
+          </label>
+          <span id="label-dpi" class="text-xs font-bold px-2 py-0.5 rounded-full bg-primary text-white">300 DPI</span>
+        </div>
+        <input id="slider-dpi" type="range" min="150" max="600" step="75" value="300" oninput="updateDpi(this.value)" class="w-full h-1.5 bg-surface-container rounded-lg appearance-none cursor-pointer accent-primary"/>
+        <div class="flex justify-between text-[10px] text-on-surface-variant font-medium px-0.5">
+          <span>150 DPI (Mobile rapide)</span>
+          <span>300 DPI (Standard mairie)</span>
+          <span>600 DPI (HD)</span>
+        </div>
+        <p id="note-dpi" class="text-[11px] text-on-surface-variant bg-surface-container-low p-2 rounded-lg">
+          Taille unitaire moyenne : <strong class="text-primary font-semibold">1.2 Mo</strong> par transcription certifiée.
+        </p>
+      </div>
+
+      <!-- Dropdown 2: Palette officielle -->
+      <div class="flex flex-col gap-1.5 pt-1">
+        <label for="palette-select" class="text-xs font-semibold text-on-surface flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-secondary">palette</span>
+          Palette républicaine & contraste
+        </label>
+        <div class="relative">
+          <select id="palette-select" class="w-full bg-surface-container-low border border-outline-variant/60 text-on-surface text-sm rounded-xl px-3 py-2.5 appearance-none focus:outline-none focus:border-primary font-medium">
+            <option selected>Nuance bleu républicain officiel</option>
+            <option>Monochrome strict (Noir & Blanc 100%)</option>
+            <option>Trame anti-copie à micro-motifs Marianne</option>
+          </select>
+          <span class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-on-surface-variant text-[20px]">arrow_drop_down</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: DISPOSITIFS D'AUTHENTICITÉ & FILIGRANES -->
+    <section class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/40 flex flex-col gap-4">
+      <div class="flex items-center justify-between pb-2 border-b border-surface-container">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-surface-container-low text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">fingerprint</span>
+          </div>
+          <div>
+            <span class="text-[10px] uppercase font-bold tracking-wider text-secondary">Groupe 02</span>
+            <h3 class="serif-title font-bold text-base text-primary">Authenticité & Filigrane</h3>
+          </div>
+        </div>
+        <span class="text-[10px] font-bold bg-success-container text-success px-2 py-0.5 rounded-full">Actif</span>
+      </div>
+
+      <!-- Toggle 1: 2D-Doc -->
+      <div class="flex items-start justify-between gap-3 pt-1">
+        <div class="flex gap-2.5">
+          <div class="w-7 h-7 rounded bg-surface-container-low text-secondary flex items-center justify-center shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-[16px]">qr_code_scanner</span>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-on-surface block">Code 2D-Doc sécurisé</span>
+            <p class="text-[11px] text-on-surface-variant leading-tight mt-0.5">Empreinte des données pivots de l'acte lisible par les forces de l'ordre et administrations.</p>
+          </div>
+        </div>
+        <button type="button" role="switch" aria-checked="true" onclick="toggleSwitch(this)" class="shrink-0 relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors focus:outline-none">
+          <span class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform translate-x-6"></span>
+        </button>
+      </div>
+
+      <!-- Toggle 2: Horodatage RGS** -->
+      <div class="flex items-start justify-between gap-3 pt-1">
+        <div class="flex gap-2.5">
+          <div class="w-7 h-7 rounded bg-surface-container-low text-secondary flex items-center justify-center shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-[16px]">history_toggle_off</span>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-on-surface block">Jeton d'horodatage qualifié</span>
+            <p class="text-[11px] text-on-surface-variant leading-tight mt-0.5">Garantit la date et l'heure certifiées de la signature numérique de l'officier.</p>
+          </div>
+        </div>
+        <button type="button" role="switch" aria-checked="true" onclick="toggleSwitch(this)" class="shrink-0 relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors focus:outline-none">
+          <span class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform translate-x-6"></span>
+        </button>
+      </div>
+
+      <!-- Slider 2: Opacité / Intensité du filigrane anti-fraude -->
+      <div class="flex flex-col gap-2 pt-1 p-3 bg-surface-container-low rounded-xl">
+        <div class="flex items-center justify-between">
+          <label for="slider-wm" class="text-xs font-semibold text-on-surface flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[16px] text-secondary">opacity</span>
+            Intensité du filigrane anti-fraude
+          </label>
+          <span id="label-wm" class="text-xs font-bold text-primary bg-white px-2 py-0.5 rounded-full shadow-2xs">40%</span>
+        </div>
+        <input id="slider-wm" type="range" min="10" max="90" step="5" value="40" oninput="updateWm(this.value)" class="w-full h-1.5 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary"/>
+        <div class="flex justify-between text-[10px] text-on-surface-variant">
+          <span>10% (Subtil)</span>
+          <span>40% (Idéal)</span>
+          <span>90% (Protection max)</span>
+        </div>
+
+        <!-- Live Visual Simulation -->
+        <div class="mt-1 p-2 bg-white rounded-lg flex items-center justify-between border border-outline-variant/40">
+          <span class="text-[11px] text-on-surface-variant flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px] text-secondary">visibility</span>
+            Aperçu en transparence :
+          </span>
+          <span id="wm-preview" class="text-xs font-bold tracking-widest text-primary border border-primary/20 px-2 py-0.5 rounded transition-opacity" style="opacity: 0.40;">
+            RÉPUBLIQUE FRANÇAISE
+          </span>
+        </div>
+      </div>
+
+      <!-- Toggle 3: Mentions anti-copie -->
+      <div class="flex items-start justify-between gap-3 pt-1">
+        <div class="flex gap-2.5">
+          <div class="w-7 h-7 rounded bg-surface-container-low text-secondary flex items-center justify-center shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-[16px]">content_copy</span>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-on-surface block">Avertisseur 'COPIE NON CONFORME'</span>
+            <p class="text-[11px] text-on-surface-variant leading-tight mt-0.5">Fait ressortir automatiquement le mot d'alerte lors d'une photocopie illicite.</p>
+          </div>
+        </div>
+        <button type="button" role="switch" aria-checked="true" onclick="toggleSwitch(this)" class="shrink-0 relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors focus:outline-none">
+          <span class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform translate-x-6"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CONFIDENTIALITÉ & TRANSMISSION -->
+    <section class="bg-surface-container-lowest rounded-2xl p-4 shadow-sm border border-outline-variant/40 flex flex-col gap-4">
+      <div class="flex items-center justify-between pb-2 border-b border-surface-container">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-surface-container-low text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">shield</span>
+          </div>
+          <div>
+            <span class="text-[10px] uppercase font-bold tracking-wider text-secondary">Groupe 03</span>
+            <h3 class="serif-title font-bold text-base text-primary">Confidentialité & Distribution</h3>
+          </div>
+        </div>
+        <span class="text-[10px] font-bold text-on-surface-variant bg-surface-container px-2 py-0.5 rounded-full">RGPD</span>
+      </div>
+
+      <!-- Toggle 4: OTP Chiffrement -->
+      <div class="flex items-start justify-between gap-3 pt-1">
+        <div class="flex gap-2.5">
+          <div class="w-7 h-7 rounded bg-surface-container-low text-secondary flex items-center justify-center shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-[16px]">lock</span>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-on-surface block">Chiffrement AES-256 avec code SMS</span>
+            <p class="text-[11px] text-on-surface-variant leading-tight mt-0.5">Exige un mot de passe OTP envoyé sur le téléphone FranceConnect pour ouvrir l'acte.</p>
+          </div>
+        </div>
+        <button type="button" role="switch" aria-checked="false" onclick="toggleSwitch(this)" class="shrink-0 relative inline-flex h-6 w-11 items-center rounded-full bg-outline-variant transition-colors focus:outline-none">
+          <span class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform translate-x-1"></span>
+        </button>
+      </div>
+
+      <!-- Toggle 5: Masquage de filiation -->
+      <div class="flex items-start justify-between gap-3 pt-1">
+        <div class="flex gap-2.5">
+          <div class="w-7 h-7 rounded bg-surface-container-low text-secondary flex items-center justify-center shrink-0 mt-0.5">
+            <span class="material-symbols-outlined text-[16px]">visibility_off</span>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-on-surface block">Masquage automatique de filiation</span>
+            <p class="text-[11px] text-on-surface-variant leading-tight mt-0.5">Occulte les informations des ascendants sur les extraits sans filiation (Décret 2017-890).</p>
+          </div>
+        </div>
+        <button type="button" role="switch" aria-checked="true" onclick="toggleSwitch(this)" class="shrink-0 relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors focus:outline-none">
+          <span class="inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform translate-x-6"></span>
+        </button>
+      </div>
+
+      <!-- Dropdown 3: Durée du lien de téléchargement -->
+      <div class="flex flex-col gap-1.5 pt-1">
+        <label for="validity-select" class="text-xs font-semibold text-on-surface flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[16px] text-secondary">timelapse</span>
+          Durée de validité du lien de téléchargement
+        </label>
+        <div class="relative">
+          <select id="validity-select" class="w-full bg-surface-container-low border border-outline-variant/60 text-on-surface text-sm rounded-xl px-3 py-2.5 appearance-none focus:outline-none focus:border-primary font-medium">
+            <option selected>7 jours (Recommandation CNIL)</option>
+            <option>24 heures (Sécurité maximale / Données sensibles)</option>
+            <option>30 jours (Usage consulaire étendu)</option>
+          </select>
+          <span class="material-symbols-outlined absolute right-3 top-2.5 pointer-events-none text-on-surface-variant text-[20px]">arrow_drop_down</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTION BUTTONS -->
+    <div class="flex flex-col gap-2.5 pt-1">
+      <button onclick="saveSettings()" type="button" class="w-full py-3.5 px-4 bg-primary hover:bg-primary-container text-white text-sm font-semibold rounded-xl shadow-md flex items-center justify-center gap-2 active:scale-[0.99] transition-all">
+        <span class="material-symbols-outlined text-[20px]">save</span>
+        Enregistrer les paramètres d'export
+      </button>
+      <button onclick="resetDefaults()" type="button" class="w-full py-3 px-4 bg-surface-container-low hover:bg-surface-container text-on-surface text-sm font-semibold rounded-xl flex items-center justify-center gap-2 transition-colors">
+        <span class="material-symbols-outlined text-[18px] text-on-surface-variant">history</span>
+        Rétablir les valeurs par défaut
+      </button>
+      <p class="text-[11px] text-center text-on-surface-variant mt-1 leading-relaxed">
+        Ce profil d'exportation régit le micro-service Python de génération PDF et d'horodatage cryptographique conforme à la réglementation RGS v2.0.
+      </p>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="fixed bottom-5 left-4 right-4 z-50 bg-primary text-white px-4 py-3 rounded-xl shadow-xl flex items-center justify-between opacity-0 pointer-events-none transition-all duration-300 transform translate-y-3">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-green-400 text-[20px]">check_circle</span>
+        <span class="text-xs font-medium">Modifications appliquées au générateur d'actes.</span>
+      </div>
+      <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded">RGS**</span>
+    </div>
+
+  </main>
+
+  <script>
+    function toggleSwitch(btn) {
+      const isChecked = btn.getAttribute('aria-checked') === 'true';
+      const thumb = btn.firstElementChild;
+      if (isChecked) {
+        btn.setAttribute('aria-checked', 'false');
+        btn.classList.remove('bg-primary');
+        btn.classList.add('bg-outline-variant');
+        thumb.classList.remove('translate-x-6');
+        thumb.classList.add('translate-x-1');
+      } else {
+        btn.setAttribute('aria-checked', 'true');
+        btn.classList.remove('bg-outline-variant');
+        btn.classList.add('bg-primary');
+        thumb.classList.remove('translate-x-1');
+        thumb.classList.add('translate-x-6');
+      }
+    }
+
+    function updateDpi(val) {
+      document.getElementById('label-dpi').textContent = val + ' DPI';
+      const note = document.getElementById('note-dpi');
+      if (val <= 150) {
+        note.innerHTML = 'Taille unitaire moyenne : <strong class="text-primary font-semibold">450 Ko</strong> par acte (optimisé mobile).';
+      } else if (val <= 300) {
+        note.innerHTML = 'Taille unitaire moyenne : <strong class="text-primary font-semibold">1.2 Mo</strong> par transcription certifiée.';
+      } else {
+        note.innerHTML = 'Taille unitaire moyenne : <strong class="text-primary font-semibold">3.6 Mo</strong> par acte (qualité d\'archives haute précision).';
+      }
+    }
+
+    function updateWm(val) {
+      document.getElementById('label-wm').textContent = val + '%';
+      const preview = document.getElementById('wm-preview');
+      if (preview) {
+        preview.style.opacity = (val / 100);
+      }
+    }
+
+    function saveSettings() {
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2500);
+    }
+
+    function resetDefaults() {
+      document.getElementById('slider-dpi').value = 300;
+      updateDpi(300);
+      document.getElementById('slider-wm').value = 40;
+      updateWm(40);
+      document.getElementById('format-select').selectedIndex = 0;
+      document.getElementById('palette-select').selectedIndex = 0;
+      document.getElementById('validity-select').selectedIndex = 0;
+      saveSettings();
+    }
+  </script>
+</body>
+</html>
